@@ -1,21 +1,21 @@
 <template>
   <div class="dashboard-header">
+    <div class="eyebrow">Vehicle Detection System</div>
     <h1>Smart Traffic Monitoring</h1>
-    <p class="header-subtitle">Real-time Vehicle Detection &bull; YOLOv10 &bull; AI-Powered</p>
+    <p class="header-subtitle">Real-time detection &amp; tracking &middot; YOLOv10</p>
     <div class="header-badges">
       <span class="badge badge--active">
         <span class="badge-dot"></span>
-        SYSTEM ACTIVE
+        System Active
       </span>
       <span v-if="showCctv" class="badge badge--cctv">
         <span class="badge-dot"></span>
-        CCTV LIVE
+        CCTV Live
       </span>
 
       <!-- Theme Toggle -->
-      <button class="theme-toggle" @click="toggleTheme" :title="isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'">
-        <span class="theme-toggle__icon">{{ isDark ? '🌙' : '☀️' }}</span>
-        {{ isDark ? 'Dark' : 'Light' }}
+      <button class="theme-toggle" @click="toggleTheme" :title="isDark ? 'Switch to light mode' : 'Switch to dark mode'">
+        {{ isDark ? 'Light mode' : 'Dark mode' }}
       </button>
     </div>
   </div>

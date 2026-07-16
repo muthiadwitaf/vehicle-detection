@@ -20,12 +20,12 @@
 
       <!-- Stat Cards -->
       <div class="stats-grid">
-        <StatCard icon="🚗" label="Cars" :value="detection.counts.car" type="car" />
-        <StatCard icon="🏍️" label="Motorcycles" :value="detection.counts.motorcycle" type="motorcycle" />
-        <StatCard icon="🚌" label="Buses" :value="detection.counts.bus" type="bus" />
-        <StatCard icon="🚚" label="Trucks" :value="detection.counts.truck" type="truck" />
-        <StatCard icon="📈" label="Total" :value="totalDetected" type="total" />
-        <StatCard icon="⚡" label="Avg Speed" :value="detection.trackingStats.value.avg_speed" suffix=" km/h" type="speed" />
+        <StatCard icon="CAR" label="Cars" :value="detection.counts.car" type="car" />
+        <StatCard icon="MC" label="Motorcycles" :value="detection.counts.motorcycle" type="motorcycle" />
+        <StatCard icon="BUS" label="Buses" :value="detection.counts.bus" type="bus" />
+        <StatCard icon="TRK" label="Trucks" :value="detection.counts.truck" type="truck" />
+        <StatCard icon="SUM" label="Total" :value="totalDetected" type="total" />
+        <StatCard icon="SPD" label="Avg Speed" :value="detection.trackingStats.value.avg_speed" suffix=" km/h" type="speed" />
       </div>
 
       <!-- Video + Chart Grid -->

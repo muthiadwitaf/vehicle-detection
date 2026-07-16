@@ -2,7 +2,7 @@
   <aside class="sidebar">
     <!-- RTSP URL (Manual or Preset) -->
     <div class="sidebar__section">
-      <div class="sidebar__title">📹 RTSP Camera</div>
+      <div class="sidebar__title">RTSP Camera</div>
 
       <!-- Preset Camera Dropdown -->
       <div v-if="cameraPresets.length > 0">
@@ -34,7 +34,7 @@
         :disabled="!rtspUrl || isRunning"
         @click="$emit('test-rtsp', rtspUrl)"
       >
-        🔗 Test Connection
+        Test Connection
       </button>
 
       <!-- <div class="info-box" style="margin-top: 12px">
@@ -46,7 +46,7 @@
 
     <!-- Detection Settings -->
     <div class="sidebar__section">
-      <div class="sidebar__title">⚙️ Detection Settings</div>
+      <div class="sidebar__title">Detection Settings</div>
 
       <label class="sidebar__label">Detection Precision:</label>
       <div class="radio-group" style="margin-bottom: 16px">
@@ -75,10 +75,10 @@
     <div class="sidebar__section">
       <div class="btn-group">
         <button class="btn btn--primary" :disabled="!canStart || isRunning" @click="handleStart">
-          ▶️ Start
+          Start
         </button>
         <button class="btn btn--danger" :disabled="!isRunning" @click="$emit('stop')">
-          ⏹️ Stop
+          Stop
         </button>
       </div>
     </div>
@@ -187,24 +187,24 @@ defineExpose({ inputMode })
   align-items: center;
   gap: 10px;
   padding: 10px 14px;
-  border-radius: 10px;
+  border-radius: 8px;
   cursor: pointer;
-  background: var(--bg-input);
-  border: 1px solid var(--border-color);
-  transition: all 0.2s ease;
+  background: hsla(0, 0%, 100%, 0.05);
+  border: 1px solid hsla(0, 0%, 100%, 0.1);
+  transition: border-color 0.15s ease, background 0.15s ease;
 }
 
 .camera-item:hover {
-  background: var(--bg-input-hover);
+  background: hsla(0, 0%, 100%, 0.08);
 }
 
 .camera-item.active {
-  border-color: var(--accent-cyan);
-  background: var(--bg-radio-active);
+  border-color: var(--blue-400);
+  background: hsla(199, 60%, 70%, 0.12);
 }
 
 .camera-item__icon {
-  font-size: 20px;
+  font-size: 18px;
 }
 
 .camera-item__info {
@@ -215,16 +215,16 @@ defineExpose({ inputMode })
 
 .camera-item__info strong {
   font-size: 13px;
-  color: var(--text-primary);
+  color: #f2f7fb;
 }
 
 .camera-item__info small {
   font-size: 11px;
-  color: var(--text-muted);
+  color: #7c9cb8;
 }
 
 .camera-item__check {
-  color: var(--accent-cyan);
+  color: var(--blue-400);
   font-weight: 700;
   font-size: 16px;
 }
@@ -237,17 +237,17 @@ defineExpose({ inputMode })
 .camera-select {
   width: 100%;
   padding: 10px 14px;
-  border-radius: 10px;
-  border: 1px solid var(--border-color);
-  background: var(--bg-input);
-  color: var(--text-primary);
+  border-radius: 8px;
+  border: 1px solid hsla(0, 0%, 100%, 0.12);
+  background: hsla(0, 0%, 100%, 0.05);
+  color: #f2f7fb;
   font-family: 'Inter', sans-serif;
   font-size: 13px;
   outline: none;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: border-color 0.15s ease;
   appearance: none;
-  background-image: url('data:image/svg+xml;charset=UTF-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%2394a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>');
+  background-image: url('data:image/svg+xml;charset=UTF-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%236699b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>');
   background-repeat: no-repeat;
   background-position: right 10px center;
   background-size: 16px;
@@ -255,17 +255,16 @@ defineExpose({ inputMode })
 }
 
 .camera-select:hover {
-  border-color: var(--accent-cyan);
+  border-color: var(--blue-400);
 }
 
 .camera-select:focus {
-  border-color: var(--accent-cyan);
-  box-shadow: 0 0 15px rgba(0, 212, 255, 0.1);
+  border-color: var(--blue-400);
 }
 
 .camera-select option {
-  background: var(--bg-card-solid);
-  color: var(--text-primary);
+  background: var(--blue-950);
+  color: #f2f7fb;
   padding: 8px;
 }
 </style>

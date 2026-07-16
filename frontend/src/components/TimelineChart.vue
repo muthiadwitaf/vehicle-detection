@@ -1,6 +1,6 @@
 <template>
   <div class="timeline-wrapper">
-    <div class="chart-wrapper__title">📈 Traffic Intensity</div>
+    <div class="chart-wrapper__title">Traffic Intensity</div>
     <div class="timeline-container">
       <Line :data="chartData" :options="chartOptions" :key="themeKey" />
     </div>
@@ -30,21 +30,21 @@ const themeKey = computed(() => isDark.value ? 'dark' : 'light')
 
 const chartData = computed(() => {
   const data = props.timeline || []
-  const lineColor = isDark.value ? '#00d4ff' : '#0099cc'
+  const lineColor = isDark.value ? '#6699b8' : '#0868a8'
   return {
     labels: data.map((_, i) => i + 1),
     datasets: [{
       label: 'Traffic Volume',
       data: data,
       borderColor: lineColor,
-      backgroundColor: isDark.value ? 'rgba(0, 212, 255, 0.12)' : 'rgba(0, 153, 204, 0.12)',
-      borderWidth: 3,
+      backgroundColor: isDark.value ? 'rgba(102, 153, 184, 0.14)' : 'rgba(8, 104, 168, 0.1)',
+      borderWidth: 2,
       fill: true,
-      tension: 0.45,
-      pointRadius: data.length > 60 ? 0 : 4,
-      pointHoverRadius: 6,
+      tension: 0.35,
+      pointRadius: data.length > 60 ? 0 : 3,
+      pointHoverRadius: 5,
       pointBackgroundColor: lineColor,
-      pointBorderColor: isDark.value ? '#1e1e32' : '#fff',
+      pointBorderColor: isDark.value ? '#0a2e57' : '#fff',
       pointBorderWidth: 2,
     }]
   }
@@ -61,7 +61,7 @@ const chartOptions = computed(() => ({
         display: false
       },
       ticks: {
-        color: isDark.value ? '#64748b' : '#94a3b8',
+        color: isDark.value ? '#7c9cb8' : '#5c7f9b',
         font: { size: 10, family: 'Inter' },
         maxTicksLimit: 12
       }
@@ -70,11 +70,11 @@ const chartOptions = computed(() => ({
       display: true,
       beginAtZero: true,
       grid: {
-        color: isDark.value ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.05)',
+        color: isDark.value ? 'rgba(255,255,255,0.06)' : 'rgba(4,28,61,0.06)',
         drawBorder: false
       },
       ticks: {
-        color: isDark.value ? '#64748b' : '#94a3b8',
+        color: isDark.value ? '#7c9cb8' : '#5c7f9b',
         font: { size: 11, family: 'Inter' },
         stepSize: 1,
         padding: 10
@@ -84,14 +84,14 @@ const chartOptions = computed(() => ({
   plugins: {
     legend: { display: false },
     tooltip: {
-      backgroundColor: isDark.value ? 'rgba(30, 30, 50, 0.9)' : 'rgba(255, 255, 255, 0.9)',
-      titleColor: isDark.value ? '#fff' : '#1e293b',
-      bodyColor: isDark.value ? '#94a3b8' : '#475569',
-      borderColor: isDark.value ? 'rgba(0,212,255,0.3)' : 'rgba(0,153,204,0.2)',
+      backgroundColor: isDark.value ? '#0a2e57' : '#ffffff',
+      titleColor: isDark.value ? '#fff' : '#041c3d',
+      bodyColor: isDark.value ? '#b8d4e8' : '#0b3d68',
+      borderColor: isDark.value ? 'rgba(255,255,255,0.12)' : 'rgba(4,28,61,0.12)',
       borderWidth: 1,
-      cornerRadius: 12,
+      cornerRadius: 8,
       padding: 12,
-      titleFont: { family: 'Outfit', weight: '700' },
+      titleFont: { family: 'Inter', weight: '700' },
       bodyFont: { family: 'Inter' },
       callbacks: {
         label: (item) => ` Kendaraan: ${item.raw} unit`

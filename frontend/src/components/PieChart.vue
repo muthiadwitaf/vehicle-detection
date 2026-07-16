@@ -1,6 +1,6 @@
 <template>
   <div class="chart-wrapper">
-    <div class="chart-wrapper__title">📊 Vehicle Composition</div>
+    <div class="chart-wrapper__title">Vehicle Composition</div>
     <div class="chart-container">
       <Doughnut :data="chartData" :options="chartOptions" :key="themeKey" />
     </div>
@@ -24,6 +24,8 @@ const props = defineProps({
 // Force re-render on theme change
 const themeKey = computed(() => isDark.value ? 'dark' : 'light')
 
+// Same 4 hues as the stat-card chips, validated for CVD-safety + contrast
+// (see dataviz skill) — light/dark each tuned for their own surface.
 const chartData = computed(() => ({
   labels: ['Mobil', 'Motor', 'Bus', 'Truk'],
   datasets: [{
@@ -33,13 +35,10 @@ const chartData = computed(() => ({
       props.counts.bus || 0,
       props.counts.truck || 0
     ],
-    backgroundColor: [
-      '#10b981', // green
-      '#f59e0b', // orange
-      '#3b82f6', // blue
-      '#8b5cf6'  // purple
-    ],
-    borderColor: isDark.value ? '#1a1a2e' : '#ffffff',
+    backgroundColor: isDark.value
+      ? ['#2f8fce', '#bd8034', '#229c8b', '#7d74d6']
+      : ['#0868a8', '#dda15e', '#1f9e8b', '#7c6fe0'],
+    borderColor: isDark.value ? '#0a2e57' : '#ffffff',
     borderWidth: 4,
     hoverOffset: 12,
     borderRadius: 6
@@ -54,20 +53,20 @@ const chartOptions = computed(() => ({
     legend: {
       position: 'bottom',
       labels: {
-        color: isDark.value ? '#94a3b8' : '#475569',
-        font: { family: 'Outfit', size: 13, weight: '600' },
+        color: isDark.value ? '#b8d4e8' : '#0b3d68',
+        font: { family: 'Inter', size: 13, weight: '600' },
         padding: 20,
         usePointStyle: true,
         pointStyle: 'circle'
       }
     },
     tooltip: {
-      backgroundColor: isDark.value ? 'rgba(30, 30, 50, 0.9)' : 'rgba(255, 255, 255, 0.9)',
-      titleColor: isDark.value ? '#fff' : '#1e293b',
-      bodyColor: isDark.value ? '#94a3b8' : '#475569',
-      borderColor: isDark.value ? 'rgba(148,163,184,0.3)' : 'rgba(0,0,0,0.1)',
+      backgroundColor: isDark.value ? '#0a2e57' : '#ffffff',
+      titleColor: isDark.value ? '#fff' : '#041c3d',
+      bodyColor: isDark.value ? '#b8d4e8' : '#0b3d68',
+      borderColor: isDark.value ? 'rgba(255,255,255,0.12)' : 'rgba(4,28,61,0.12)',
       borderWidth: 1,
-      cornerRadius: 12,
+      cornerRadius: 8,
       padding: 14,
       displayColors: true,
       callbacks: {

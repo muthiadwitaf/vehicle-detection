@@ -2,7 +2,6 @@
   <div :class="['video-wrapper', { 'video-wrapper--expanded': isExpanded }]">
     <div class="video-wrapper__header">
       <div class="video-wrapper__title">
-        <span class="video-icon">{{ sourceType === 'rtsp' ? '📡' : '📹' }}</span>
         {{ sourceType === 'rtsp' ? 'Live CCTV Stream' : 'Video Analysis' }}
       </div>
       <button class="video-expand-btn" @click="toggleExpand" :title="isExpanded ? 'Minimize' : 'Expand'">
@@ -13,22 +12,21 @@
     <div class="video-feed">
       <img v-if="frame" :src="frame" alt="Video Feed" />
       <div v-else class="video-placeholder">
-        <div class="video-placeholder__icon">{{ sourceType === 'rtsp' ? '📡' : '📹' }}</div>
         <h3>Feed Disconnected</h3>
         <p>{{ sourceType === 'rtsp' ? 'Attempting to establish RTSP link...' : 'Waiting for video file input' }}</p>
       </div>
 
       <!-- FPS / Latency Overlay -->
       <div v-if="isLive && frame" class="perf-overlay">
-        <span class="perf-badge perf-badge--fps">{{ clientFps }} FPS</span>
-        <span class="perf-badge perf-badge--server">Engine {{ serverFps }} FPS</span>
-        <span class="perf-badge perf-badge--latency">{{ latencyMs }}ms</span>
-        <span class="perf-badge perf-badge--infer">YOLO {{ inferMs }}ms</span>
+        <span class="perf-badge">{{ clientFps }} FPS</span>
+        <span class="perf-badge">Engine {{ serverFps }} FPS</span>
+        <span class="perf-badge">{{ latencyMs }}ms</span>
+        <span class="perf-badge">YOLO {{ inferMs }}ms</span>
       </div>
 
       <!-- Close button overlay for expanded mode -->
       <button v-if="isExpanded" class="video-close-overlay" @click="toggleExpand">
-        Back to Dashboard ✕
+        Back to dashboard
       </button>
     </div>
 
@@ -84,31 +82,13 @@ function toggleExpand() {
 
 .perf-badge {
   padding: 3px 8px;
-  border-radius: 6px;
+  border-radius: 4px;
   font-size: 11px;
-  font-weight: 700;
-  font-family: 'Inter', monospace;
-  backdrop-filter: blur(8px);
+  font-weight: 600;
+  font-family: 'JetBrains Mono', monospace;
   line-height: 1.2;
-}
-
-.perf-badge--fps {
-  background: rgba(16, 185, 129, 0.85);
+  background: rgba(4, 28, 61, 0.78);
   color: #fff;
-}
-
-.perf-badge--server {
-  background: rgba(59, 130, 246, 0.85);
-  color: #fff;
-}
-
-.perf-badge--latency {
-  background: rgba(245, 158, 11, 0.85);
-  color: #fff;
-}
-
-.perf-badge--infer {
-  background: rgba(139, 92, 246, 0.85);
-  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.12);
 }
 </style>
