@@ -2,7 +2,8 @@
 
 A real-time vehicle detection and tracking dashboard using **YOLOv10**, **FastAPI**, and **Vue.js 3**.
 
-<img width="1722" height="1408" alt="image" src="https://github.com/user-attachments/assets/2b8fc225-e22a-4370-b8fe-f42aa6b1e98f" />
+<img width="1901" height="1435" alt="image" src="https://github.com/user-attachments/assets/eb3ff4c4-87bf-4daa-b7b4-439913945495" />
+
 
 
 ## 🚀 Features
