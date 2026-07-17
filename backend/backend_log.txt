@@ -1,0 +1,44 @@
+INFO:     Started server process [10340]
+INFO:     Waiting for application startup.
+INFO:main:Starting up...
+ERROR:database:Database connection failed: connection to server at "localhost" (::1), port 5432 failed: FATAL:  password authentication failed for user "postgres"
+
+INFO:database:Counter persistence disabled. Counts will reset on restart.
+INFO:main:Broadcast loop started (target 15 FPS)
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:50836 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50970 - "GET /api/presets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50972 - "GET /api/presets HTTP/1.1" 200 OK
+INFO:     ('127.0.0.1', 50979) - "WebSocket /ws/video" [accepted]
+INFO:services.websocket:Client 3040516251216 connected. Total: 1
+INFO:     connection open
+INFO:services.websocket:Client 3040516251216 disconnected. Sent=0, Dropped=0 (0%). Remaining: 0
+INFO:     connection closed
+INFO:services.engine:Detection Engine stopped.
+INFO:tracker:VehicleTracker initialized: fps=25.0, ppm=50.0
+INFO:services.engine:Detection Engine started.
+INFO:     127.0.0.1:51091 - "POST /api/start/webcam HTTP/1.1" 200 OK
+[31m[1mrequirements:[0m Ultralytics requirement ['lap>=0.5.12'] not found, attempting AutoUpdate...
+Using Python 3.14.0 environment at: venv
+Resolved 2 packages in 536ms
+Downloading lap (1.4MiB)
+ Downloaded lap
+Prepared 1 package in 620ms
+Installed 1 package in 39ms
+ + lap==0.5.13
+
+[31m[1mrequirements:[0m AutoUpdate success  2.4s
+WARNING [31m[1mrequirements:[0m [1mRestart runtime or rerun command for updates to take effect[0m
+
+INFO:     127.0.0.1:51100 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51123 - "GET /api/presets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51125 - "GET /api/presets HTTP/1.1" 200 OK
+INFO:     ('127.0.0.1', 51130) - "WebSocket /ws/video" [accepted]
+INFO:services.websocket:Client 3040515086352 connected. Total: 1
+INFO:     connection open
+INFO:services.websocket:Client 3040515086352 disconnected. Sent=13, Dropped=0 (0%). Remaining: 0
+INFO:     connection closed
+WARNING not enough matching points
+INFO:services.engine:Detection Engine stopped.
+INFO:     127.0.0.1:51149 - "POST /api/stop HTTP/1.1" 200 OK

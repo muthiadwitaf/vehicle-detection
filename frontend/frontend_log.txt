@@ -1,0 +1,14 @@
+
+> vehicle-detection-dashboard@2.0.0 dev
+> vite
+
+[36m
+  vite v2.9.18[39m[32m dev server running at:
+[39m
+  > Local: [36mhttp://localhost:[1m5173[22m/[39m
+  > Network: [2muse `--host` to expose[22m
+
+  [36mready in 1616ms.[39m
+
+(node:9244) [DEP0060] DeprecationWarning: The `util._extend` API is deprecated. Please use Object.assign() instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
